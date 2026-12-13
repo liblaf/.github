@@ -1,0 +1,24 @@
+# $schema: https://docs.mergify.com/mergify-configuration-schema.json
+# ref: <https://docs.mergify.com/configuration/file-format/>
+
+merge_protections:
+  - if: true
+    name: checks
+    success_conditions:
+      - "#changes-requested-reviews-by = 0"
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+      - "#review-threads-unresolved = 0"
+      - updated-at < 5 minutes ago
+
+merge_protections_settings:
+  auto_merge_conditions:
+    - base = main
+    - or:
+        - author = pre-commit-ci[bot]
+        - and:
+            - label = autorelease
+            - or:
+                - "#approved-reviews-by >= 1"
+                - created-at < 7 days ago
+  post_comment: false
