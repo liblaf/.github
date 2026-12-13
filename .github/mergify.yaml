@@ -17,7 +17,7 @@ merge_protections_settings:
     - or:
         - author = pre-commit-ci[bot]
         - and:
-            - label = autorelease
+            - "label = autorelease: pending"
             - or:
                 - "#approved-reviews-by >= 1"
                 - created-at < 7 days ago
