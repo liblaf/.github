@@ -1,0 +1,63 @@
+# $schema: https://www.schemastore.org/github-issue-forms.json
+# ref: <https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms>
+
+name: 🐛 Bug Report
+
+description: Report a problem and help us reproduce it.
+
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 🐛 What happened?
+      description: What did you expect, and what happened instead? Include any relevant error messages.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 🔁 Steps to reproduce
+      description: |
+        Share the steps, command, or minimal example that triggers the bug.
+        If it happens intermittently, describe when you've seen it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 📦 Environment
+      placeholder: |
+        Project version or commit:
+        Operating system:
+        Relevant tools and versions:
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: 🛠️ Would you like to help?
+      multiple: true
+      options:
+        - I can submit a pull request.
+        - I can test a fix.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: ✅ Checklist
+      options:
+        - label: I searched open and closed issues for this bug.
+          required: true
+        - label: I checked my report and attachments for secrets and personal information.
+          required: true
+
+assignees:
+  - liblaf
+
+labels:
+  - bug
+
+title: "[Bug] "
+
+type: Bug
