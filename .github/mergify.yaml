@@ -3,15 +3,15 @@
 
 merge_protections:
   - if: true
-    name: checks
+    name: reviews
     success_conditions:
       - "#changes-requested-reviews-by = 0"
-      - "#check-pending = 0"
       - "#review-threads-unresolved = 0"
 
 merge_protections_settings:
   auto_merge_conditions:
     - "#check-failure = 0"
+    - "#check-pending = 0"
     - base = main
     - updated-at < 5 minutes ago
     - or:
