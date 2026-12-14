@@ -16,6 +16,7 @@ merge_protections_settings:
     - updated-at < 5 minutes ago
     - or:
         - author = pre-commit-ci[bot]
+        - label = automerge
         - and:
             - "label = autorelease: pending"
             - or:

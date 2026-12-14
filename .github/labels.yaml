@@ -47,6 +47,13 @@
   aliases: []
   description: This will not be worked on
 
+# ref: <https://github.com/apps/mergery>
+# ref: <https://github.com/googleapis/repo-automation-bots/blob/main/packages/label-sync/src/labels.json>
+- name: automerge
+  color: "#00ff00"
+  aliases: []
+  description: Merge the pull request once unit tests and other checks pass.
+
 # ref: <https://github.com/googleapis/release-please>
 - name: "autorelease: pending"
   color: "#ededed"
